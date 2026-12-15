@@ -1,15 +1,17 @@
 <h1>
 <picture>
   <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/samarthyadavv/samarthyadavv/main/assets/macropad-mobile.svg" />
-  <img src="./assets/macropad.svg" width="100%" alt="Samarth Yadav, full-stack engineer in Mumbai. React, TypeScript, Go and Python." />
+  <img src="./assets/macropad.svg" width="100%" alt="Samarth Yadav, Full-Stack / Platform Engineer in Mumbai. React, TypeScript, Go and Python." />
 </picture>
 </h1>
 
-I’m **Samarth Yadav**, a full-stack engineer based in Mumbai. I build web apps with React and TypeScript, backed by APIs in Go and Python. At [ProjectBoard](https://projectboard.world/), I worked on classroom permissions and student notifications across the Go API and Vue UI.
+I’m **Samarth Yadav**, a **Full-Stack / Platform Engineer** based in Mumbai. I build React and TypeScript interfaces, Go and Python APIs, and background workers. I also contribute to monitoring and developer tools, including Telegraf and ttt.
 
-**Open to remote full-stack, backend and developer tools roles.** [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Aopen+is%3Apublic&type=pullrequests)
+At [ProjectBoard](https://projectboard.world/), I worked on classroom permissions and student notifications across the Go API and Vue UI.
 
-## Full-stack projects
+**Open to remote full-stack and platform engineering roles.** [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Aopen+is%3Apublic&type=pullrequests)
+
+## Full-stack projects and platform work
 
 **[Gauge AI](https://github.com/samarthyadavv/gauge-ai)** · I built a React and TypeScript dashboard for running evaluations and comparing model outputs. The FastAPI backend queues each run for a worker to process. The [comparison endpoint](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482) checks that both runs have matching dataset fingerprints, then shows both outputs for each prompt that went from passing to failing.
 
@@ -17,7 +19,7 @@ I’m **Samarth Yadav**, a full-stack engineer based in Mumbai. I build web apps
 
 **[Sentinel](https://github.com/samarthyadavv/sentinel)** · In the React app, you can upload a document, ask a question and expand each citation to read the source passage. FastAPI handles sign-in through OIDC and searches PostgreSQL for relevant passages. The [retrieval query](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459) checks workspace ownership on both the passage and its parent document before ranking candidates by vector distance.
 
-## Open source
+## Open source in monitoring and developer tools
 
 I added [unordered MongoDB writes to Telegraf](https://github.com/influxdata/telegraf/pull/20255). For ttt, I built the [Go renderer for ghost text](https://github.com/eugenioenko/ttt/pull/1687) and the [Lua plugin](https://github.com/eugenioenko/ttt/pull/1877) that requests completions from Ollama.
 
