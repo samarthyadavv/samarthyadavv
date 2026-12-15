@@ -5,9 +5,11 @@
 </picture>
 </h1>
 
-I’m **Samarth Yadav**, a backend and full-stack engineer in Mumbai. I work mostly in Go and Python. At [ProjectBoard](https://projectboard.world/), I worked across the Go API and Vue classroom UI, from deciding who could edit a class to notifying students when a teacher added them.
+I’m **Samarth Yadav**. I build backend systems and developer tools in Go and Python. At [ProjectBoard](https://projectboard.world/), I worked on classroom permissions and student notifications across the Go API and Vue UI.
 
-I’m open to remote backend, full-stack and developer tools roles. [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged pull requests](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Open pull requests](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Aopen+is%3Apublic&type=pullrequests)
+I added [unordered MongoDB writes to Telegraf](https://github.com/influxdata/telegraf/pull/20255). For ttt, I built the [Go renderer for ghost text](https://github.com/eugenioenko/ttt/pull/1687) and the [Lua plugin](https://github.com/eugenioenko/ttt/pull/1877) that requests completions from Ollama.
+
+**Open to remote backend, full-stack and developer tools roles from Mumbai.** [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Aopen+is%3Apublic&type=pullrequests)
 
 ## What did the database actually write?
 
@@ -68,6 +70,6 @@ I tested both cuts. When the closing marker survives, the redactor can keep the 
 
 ## Python backends
 
-**[Gauge AI](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482)** · Which prompts regressed? I compare completed runs with matching dataset fingerprints and show both outputs for each prompt that went from passing to failing.
+**[Gauge AI](https://github.com/samarthyadavv/gauge-ai)** · Which prompts regressed? The [comparison endpoint](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482) checks that both runs have matching dataset fingerprints, then shows both outputs for each prompt that went from passing to failing.
 
-**[Sentinel](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459)** · Which passages can this workspace retrieve? The query checks workspace ownership on both the passage and its parent document before ranking candidates by vector distance.
+**[Sentinel](https://github.com/samarthyadavv/sentinel)** · Which passages can this workspace retrieve? The [retrieval query](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459) checks workspace ownership on both the passage and its parent document before ranking candidates by vector distance.
