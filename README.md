@@ -5,18 +5,49 @@
 </picture>
 </h1>
 
-I build Python backends for model evaluation and document search. My merged work includes **two fixes in Cloudflare Workers SDK** and **four contributions to the ttt editor**. I’m based in Mumbai and open to remote backend, full-stack, and developer-tooling roles.
+I’m **Samarth Yadav**, a backend and full-stack engineer in Mumbai. I work mostly in Go and Python. At [ProjectBoard](https://projectboard.world/), I worked across the Go API and Vue classroom UI, from deciding who could edit a class to notifying students when a teacher added them.
 
-<p>
-  <a href="https://github.com/cloudflare/workers-sdk/pull/17101/files"><img src="https://raw.githubusercontent.com/samarthyadavv/samarthyadavv/15d45fdd67467b6f5bc64a8e7820232cee508f5a/assets/link-cloudflare-kv.svg" height="32" alt="Read the merged Cloudflare KV diff" /></a>
-  <a href="https://github.com/eugenioenko/ttt/pull/1095/files"><img src="https://raw.githubusercontent.com/samarthyadavv/samarthyadavv/15d45fdd67467b6f5bc64a8e7820232cee508f5a/assets/link-ttt-clipboard.svg" height="32" alt="Read the merged ttt clipboard diff" /></a>
-  <a href="https://github.com/search?q=is%3Apr+is%3Apublic+author%3Asamarthyadavv&amp;type=pullrequests"><img src="./assets/link-prs.svg" height="32" alt="Browse all my public pull requests" /></a>
-  <a href="https://www.linkedin.com/in/thesamarthyadav/"><img src="./assets/link-linkedin.svg" height="32" alt="Connect with Samarth on LinkedIn" /></a>
-</p>
+I’m open to remote backend, full-stack and developer tools roles. [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged pull requests](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Open pull requests](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Aopen+is%3Apublic&type=pullrequests)
 
-## Two cursors, one undo
+## What did the database actually write?
 
-In ttt, the status bar could show two cursors while Paste changed text at only the primary one. I made the editor give each cursor one clipboard line when the counts match. It merges overlapping selections and applies edits from the bottom up so an insertion can’t shift the next target. The whole paste goes onto the undo stack as one edit.
+These are the last two assertions in my [MongoDB integration test for Telegraf](https://github.com/influxdata/telegraf/pull/20255/files). Both pass.
+
+```go
+require.True(t, mongo.IsDuplicateKeyError(err), "got %v", err)
+require.NoError(t, collection.FindOne(ctx, bson.M{"_id": "valid"}).Err())
+```
+
+The first document in the batch has a duplicate key. The second is valid. By default, MongoDB stops at the first error. I added `write_batch_unordered` so operators can let MongoDB attempt the remaining writes while Telegraf still reports the error.
+
+That distinction matters on retry. **A failed batch can contain successful writes.** Checking the returned error alone would miss half the behavior.
+
+<details>
+<summary><strong>Another case in Telegraf · HTTP 200 and a timeout in the same metric</strong></summary>
+
+A server can send `200 OK`, flush a few bytes and stall. If the monitor records only the status code, the endpoint looks healthy. If it records only the timeout, you lose the fact that the server responded.
+
+I changed the HTTP input to keep `http_response_code=200` alongside `result=timeout`. The test server flushes a partial body and waits for request cancellation. The test runs with and without response matching enabled.
+
+[Read TestBodyReadTimeout and the fix →](https://github.com/influxdata/telegraf/pull/20262/files)
+
+</details>
+
+<img src="./assets/signal.svg" width="100%" alt="" />
+
+## Where does a suggestion live before you accept it?
+
+In [ttt](https://github.com/eugenioenko/ttt), I split inline completion between the editor and a plugin. The editor knows how to draw a suggestion. Only the plugin knows there’s a language model involved.
+
+**Go · [Editor rendering](https://github.com/eugenioenko/ttt/pull/1687/files)**  
+Ghost text takes up screen space without adding characters to the file. I added tests for wide characters at the pane edge, indentation guides and what happens when an edit moves or invalidates a suggestion.
+
+**Lua · [Inline Suggestions](https://github.com/samarthyadavv/ttt-inline-suggestions)**  
+The plugin sends up to 2 KiB before the cursor and 1 KiB after it to a local Ollama instance, with one request in flight at a time. Press <kbd>Tab</kbd> to accept the suggestion as one undoable edit or <kbd>Esc</kbd> to dismiss it.
+
+### Two cursors, one undo
+
+The status bar could show two cursors while Paste changed text at only the primary one. I made the editor give each cursor one clipboard line when the counts match. It merges overlapping selections and applies edits from the bottom up so an insertion can’t shift the next target. The whole paste goes onto the undo stack as one edit.
 
 <a href="https://github.com/eugenioenko/ttt/blob/e83e9fc22a30ba9b652227ca6b4f6d4363f80237/internal/ui/editor_widget_multicursor_clipboard_test.go#L171-L219">
 <picture>
@@ -25,44 +56,18 @@ In ttt, the status bar could show two cursors while Paste changed text at only t
 </picture>
 </a>
 
-[Read the Go regression tests](https://github.com/eugenioenko/ttt/blob/e83e9fc22a30ba9b652227ca6b4f6d4363f80237/internal/ui/editor_widget_multicursor_clipboard_test.go#L171-L219)
+[Clipboard implementation](https://github.com/eugenioenko/ttt/pull/1095/files) · [Go regression tests](https://github.com/eugenioenko/ttt/blob/e83e9fc22a30ba9b652227ca6b4f6d4363f80237/internal/ui/editor_widget_multicursor_clipboard_test.go#L171-L219)
 
-<details>
-<summary>Inspect the clipboard values</summary>
+## When a log starts halfway through a private key
 
-The two cursors sit after `a` and `x`.
+AgentBus keeps the tail of a failed tool’s stderr. By the time the redactor sees it, the opening line of a PEM private key may already be gone.
 
-| Action | First line | Second line |
-| --- | --- | --- |
-| Before | `abc` | `xyz` |
-| Paste `Q\nR` | `aQbc` | `xRyz` |
-| Undo once | `abc` | `xyz` |
+I tested both cuts. When the closing marker survives, the redactor can keep the diagnostic that follows it. When only the opening marker survives, it hides everything through the end of the text. That can cost us a useful error message, but guessing where the key ends risks logging part of it.
 
-</details>
+[Read the redaction patch and error-tail tests →](https://github.com/StaysUp/agentbus/pull/229/files)
 
-## More work merged upstream
+## Python backends
 
-- **Miniflare** now passes JSON and metadata options through local KV bulk reads, so callers can retrieve parsed values and per-key metadata together. [KV bulk-read patch](https://github.com/cloudflare/workers-sdk/pull/17101)
-- **Wrangler** now exits with status `1` when the Basin SQL service rejects a query, so shell scripts can detect the failure and read the database errors on stderr. [CLI error-handling patch](https://github.com/cloudflare/workers-sdk/pull/17102)
-- **ttt** completes filesystem paths in the background and discards a directory listing if the cursor moves before it arrives. [Path completion patch](https://github.com/eugenioenko/ttt/pull/1668)
+**[Gauge AI](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482)** · Which prompts regressed? I compare completed runs with matching dataset fingerprints and show both outputs for each prompt that went from passing to failing.
 
-<details>
-<summary>Two more merged ttt patches</summary>
-
-- Added the owning plugin’s name to command-palette entries while keeping commands searchable by their original titles. [Command discovery](https://github.com/eugenioenko/ttt/pull/1552)
-- Tested per-user plugin settings across editor restarts, including isolation between two users sharing the same plugin installation. [Plugin settings tests](https://github.com/eugenioenko/ttt/pull/1622)
-
-</details>
-
-<img src="./assets/signal.svg" width="100%" alt="" />
-
-## Backends and product work
-
-- **Gauge AI** compares completed model runs with matching dataset fingerprints and shows both outputs for each prompt that changed from passing to failing. [Comparison endpoint](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482)
-- **Sentinel** checks the workspace on both a passage and its parent document before ranking the passages by vector distance for a cited answer. [Retrieval query](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459)
-- At **ProjectBoard**, I implemented classroom workflows in Vue, class-edit permission checks in Go, and the in-app and email notifications students received when a teacher added them to a class. [ProjectBoard](https://projectboard.world/)
-
-## Patches in progress
-
-- **Open · llama.cpp** — I proposed replacing recursive graph traversal with an explicit stack and splitting a WebGPU lookup table to fit WebKit’s limit. [Graph and shader patch](https://github.com/ggml-org/llama.cpp/pull/32913)
-- **Draft · Gitea** — My repository-list API change uses the repository ID to break ties between timestamps so pagination stays consistent. [Repository sorting proposal](https://github.com/go-gitea/gitea/pull/40378)
+**[Sentinel](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459)** · Which passages can this workspace retrieve? The query checks workspace ownership on both the passage and its parent document before ranking candidates by vector distance.
