@@ -1,17 +1,27 @@
 <h1>
 <picture>
   <source media="(max-width: 767px)" srcset="https://raw.githubusercontent.com/samarthyadavv/samarthyadavv/main/assets/macropad-mobile.svg" />
-  <img src="./assets/macropad.svg" width="100%" alt="Samarth Yadav, backend and full-stack engineer in Mumbai. Go, TypeScript and Python." />
+  <img src="./assets/macropad.svg" width="100%" alt="Samarth Yadav, full-stack engineer in Mumbai. React, TypeScript, Go and Python." />
 </picture>
 </h1>
 
-I’m **Samarth Yadav**. I build backend systems and developer tools in Go and Python. At [ProjectBoard](https://projectboard.world/), I worked on classroom permissions and student notifications across the Go API and Vue UI.
+I’m **Samarth Yadav**, a full-stack engineer based in Mumbai. I build web apps with React and TypeScript, backed by APIs in Go and Python. At [ProjectBoard](https://projectboard.world/), I worked on classroom permissions and student notifications across the Go API and Vue UI.
+
+**Open to remote full-stack, backend and developer tools roles.** [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Aopen+is%3Apublic&type=pullrequests)
+
+## Full-stack projects
+
+**[Gauge AI](https://github.com/samarthyadavv/gauge-ai)** · I built a React and TypeScript dashboard for running evaluations and comparing model outputs. The FastAPI backend queues each run for a worker to process. The [comparison endpoint](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482) checks that both runs have matching dataset fingerprints, then shows both outputs for each prompt that went from passing to failing.
+
+[Try the dashboard demo](https://samarth-gauge-demo.netlify.app/) · [Frontend source](https://github.com/samarthyadavv/gauge-frontend)
+
+**[Sentinel](https://github.com/samarthyadavv/sentinel)** · In the React app, you can upload a document, ask a question and expand each citation to read the source passage. FastAPI handles sign-in through OIDC and searches PostgreSQL for relevant passages. The [retrieval query](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459) checks workspace ownership on both the passage and its parent document before ranking candidates by vector distance.
+
+## Open source
 
 I added [unordered MongoDB writes to Telegraf](https://github.com/influxdata/telegraf/pull/20255). For ttt, I built the [Go renderer for ghost text](https://github.com/eugenioenko/ttt/pull/1687) and the [Lua plugin](https://github.com/eugenioenko/ttt/pull/1877) that requests completions from Ollama.
 
-**Open to remote backend, full-stack and developer tools roles from Mumbai.** [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Aopen+is%3Apublic&type=pullrequests)
-
-## What did the database actually write?
+### What did the database actually write?
 
 These are the last two assertions in my [MongoDB integration test for Telegraf](https://github.com/influxdata/telegraf/pull/20255/files). Both pass.
 
@@ -37,7 +47,7 @@ I changed the HTTP input to keep `http_response_code=200` alongside `result=time
 
 <img src="./assets/signal.svg" width="100%" alt="" />
 
-## Where does a suggestion live before you accept it?
+### Where does a suggestion live before you accept it?
 
 In [ttt](https://github.com/eugenioenko/ttt), I split inline completion between the editor and a plugin. The editor knows how to draw a suggestion. Only the plugin knows there’s a language model involved.
 
@@ -47,7 +57,7 @@ Ghost text takes up screen space without adding characters to the file. I added 
 **Lua · [Inline Suggestions](https://github.com/samarthyadavv/ttt-inline-suggestions)**  
 The plugin sends up to 2 KiB before the cursor and 1 KiB after it to a local Ollama instance, with one request in flight at a time. Press <kbd>Tab</kbd> to accept the suggestion as one undoable edit or <kbd>Esc</kbd> to dismiss it.
 
-### Two cursors, one undo
+#### Two cursors, one undo
 
 The status bar could show two cursors while Paste changed text at only the primary one. I made the editor give each cursor one clipboard line when the counts match. It merges overlapping selections and applies edits from the bottom up so an insertion can’t shift the next target. The whole paste goes onto the undo stack as one edit.
 
@@ -60,16 +70,10 @@ The status bar could show two cursors while Paste changed text at only the prima
 
 [Clipboard implementation](https://github.com/eugenioenko/ttt/pull/1095/files) · [Go regression tests](https://github.com/eugenioenko/ttt/blob/e83e9fc22a30ba9b652227ca6b4f6d4363f80237/internal/ui/editor_widget_multicursor_clipboard_test.go#L171-L219)
 
-## When a log starts halfway through a private key
+### When a log starts halfway through a private key
 
 AgentBus keeps the tail of a failed tool’s stderr. By the time the redactor sees it, the opening line of a PEM private key may already be gone.
 
 I tested both cuts. When the closing marker survives, the redactor can keep the diagnostic that follows it. When only the opening marker survives, it hides everything through the end of the text. That can cost us a useful error message, but guessing where the key ends risks logging part of it.
 
 [Read the redaction patch and error-tail tests →](https://github.com/StaysUp/agentbus/pull/229/files)
-
-## Python backends
-
-**[Gauge AI](https://github.com/samarthyadavv/gauge-ai)** · Which prompts regressed? The [comparison endpoint](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482) checks that both runs have matching dataset fingerprints, then shows both outputs for each prompt that went from passing to failing.
-
-**[Sentinel](https://github.com/samarthyadavv/sentinel)** · Which passages can this workspace retrieve? The [retrieval query](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459) checks workspace ownership on both the passage and its parent document before ranking candidates by vector distance.
