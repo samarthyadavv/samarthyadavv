@@ -21,11 +21,11 @@ I’m **Samarth Yadav**, a full-stack and platform engineer in Mumbai. I build d
 
 ## Full-stack projects and platform work
 
-**[Gauge AI](https://github.com/samarthyadavv/gauge-ai)** · I built a React and TypeScript dashboard for running evaluations and comparing model outputs. The FastAPI backend queues each run for a worker to process. The [comparison endpoint](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482) checks that both runs have matching dataset fingerprints, then shows both outputs for each prompt that went from passing to failing.
+**[Relay](https://github.com/samarthyadavv/relay)** · A Go job queue with SQLite persistence and a React dashboard. If a worker crashes, another worker can reclaim the job after 15 seconds. The [restart test](https://github.com/samarthyadavv/relay/blob/main/main_test.go) checks that a late reply from the original worker can’t overwrite the new result.
 
-[Try the dashboard demo](https://samarth-gauge-demo.netlify.app/) · [Frontend source](https://github.com/samarthyadavv/gauge-frontend)
+**[Gauge AI](https://github.com/samarthyadavv/gauge-ai)** · Compare two model runs and see which prompts went from passing to failing. The [FastAPI endpoint](https://github.com/samarthyadavv/gauge-ai/blob/bf1635f2254305080a4b1846a39c5fafb35bf8d3/backend/app/main.py#L451-L482) checks that both runs used the same dataset before showing the outputs side by side. [Live demo](https://samarth-gauge-demo.netlify.app/) · [25-second walkthrough](https://github.com/samarthyadavv/gauge-ai/blob/main/docs/demo.mp4)
 
-**[Sentinel](https://github.com/samarthyadavv/sentinel)** · In the React app, you can upload a document, ask a question and expand each citation to read the source passage. FastAPI handles sign-in through OIDC and searches PostgreSQL for relevant passages. The [retrieval query](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459) checks workspace ownership on both the passage and its parent document before ranking candidates by vector distance.
+**[Sentinel](https://github.com/samarthyadavv/sentinel)** · Ask a question and expand the citation to check the source passage. The [PostgreSQL query](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459) checks workspace ownership on both the passage and its parent document before ranking results. [25-second walkthrough](https://github.com/samarthyadavv/sentinel/blob/main/docs/demo.mp4)
 
 ## Engineering notes
 
