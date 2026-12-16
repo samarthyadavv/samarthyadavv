@@ -5,11 +5,19 @@
 </picture>
 </h1>
 
-I’m **Samarth Yadav**, a **Full-Stack / Platform Engineer** based in Mumbai. I build React and TypeScript interfaces, Go and Python APIs, and background workers. I also contribute to monitoring and developer tools, including Telegraf and ttt.
+I’m **Samarth Yadav**, a full-stack and platform engineer in Mumbai. I build developer tools in Go and web applications with React, TypeScript and Python. At [ProjectBoard](https://projectboard.world/), I worked on classroom permissions and student notifications across the Go API and Vue UI.
 
-At [ProjectBoard](https://projectboard.world/), I worked on classroom permissions and student notifications across the Go API and Vue UI.
+**Open to remote full-stack and platform roles** · [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged pull requests](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Gauge demo](https://samarth-gauge-demo.netlify.app/)
 
-**Open to remote full-stack and platform engineering roles.** [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Open PRs](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Aopen+is%3Apublic&type=pullrequests)
+## Selected open-source contributions
+
+| Project | What changed |
+| --- | --- |
+| Telegraf | [Kept HTTP 200 visible when the response body times out](https://github.com/influxdata/telegraf/pull/20262) |
+| Telegraf | [Added unordered MongoDB writes](https://github.com/influxdata/telegraf/pull/20255) so one duplicate key needn’t stop the batch |
+| Telegraf | [Generated the CLI reference from the application](https://github.com/influxdata/telegraf/pull/20211) |
+| ttt | Built [ghost text rendering in Go](https://github.com/eugenioenko/ttt/pull/1687) and [Ollama completions in Lua](https://github.com/eugenioenko/ttt/pull/1877) |
+| AgentBus | [Redacted private keys from truncated error logs](https://github.com/StaysUp/agentbus/pull/229) |
 
 ## Full-stack projects and platform work
 
@@ -19,9 +27,7 @@ At [ProjectBoard](https://projectboard.world/), I worked on classroom permission
 
 **[Sentinel](https://github.com/samarthyadavv/sentinel)** · In the React app, you can upload a document, ask a question and expand each citation to read the source passage. FastAPI handles sign-in through OIDC and searches PostgreSQL for relevant passages. The [retrieval query](https://github.com/samarthyadavv/sentinel/blob/82bc3b09726774a1535a2ff644ed068ddeb43093/backend/app/main.py#L441-L459) checks workspace ownership on both the passage and its parent document before ranking candidates by vector distance.
 
-## Open source in monitoring and developer tools
-
-I added [unordered MongoDB writes to Telegraf](https://github.com/influxdata/telegraf/pull/20255). For ttt, I built the [Go renderer for ghost text](https://github.com/eugenioenko/ttt/pull/1687) and the [Lua plugin](https://github.com/eugenioenko/ttt/pull/1877) that requests completions from Ollama.
+## Engineering notes
 
 ### What did the database actually write?
 
