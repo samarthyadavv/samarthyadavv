@@ -9,7 +9,7 @@ I’m **Samarth Yadav**, a full-stack and platform engineer in Mumbai. I build d
 
 **Open to remote full-stack and platform roles** · [LinkedIn](https://www.linkedin.com/in/thesamarthyadav/) · [Merged pull requests](https://github.com/search?q=author%3Asamarthyadavv+is%3Apr+is%3Amerged+is%3Apublic&type=pullrequests) · [Gauge demo](https://samarth-gauge-demo.netlify.app/)
 
-## Selected open-source contributions
+## Open-source contributions
 
 | Project | What changed |
 | --- | --- |
